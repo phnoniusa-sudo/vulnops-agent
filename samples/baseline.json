@@ -1,0 +1,77 @@
+{
+  "description": "Example risk acceptances used by the CI gate. Each entry needs a reason, an approver and an expiry date; expired entries stop counting.",
+  "accepted": [
+    {
+      "id": "VO-a8af325f62",
+      "title": "Apache Log4j2 JNDI lookup remote code execution (Log4Shell)",
+      "reason": "Known exploited; compensating control: WAF rule and egress block in place, upgrade scheduled in change window (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1000 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-862c8932a3",
+      "title": "Spring Framework data binding remote code execution (Spring4Shell)",
+      "reason": "Known exploited; compensating control: WAF rule and egress block in place, upgrade scheduled in change window (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1001 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-010b799213",
+      "title": "libwebp heap buffer overflow",
+      "reason": "Known exploited; compensating control: WAF rule and egress block in place, upgrade scheduled in change window (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1002 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-afffc99b06",
+      "title": "HTTP/2 rapid reset can cause resource exhaustion",
+      "reason": "Known exploited; compensating control: WAF rule and egress block in place, upgrade scheduled in change window (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1003 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-bca67150dc",
+      "title": "Uncontrolled command line",
+      "reason": "Critical severity; fix tracked in the current remediation sprint (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1004 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-03e1734bcc",
+      "title": "curl: heap buffer overflow in SOCKS5 proxy handshake",
+      "reason": "Critical severity; fix tracked in the current remediation sprint (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1005 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-269cfc13e1",
+      "title": "PyYAML: arbitrary code execution through full_load and FullLoader",
+      "reason": "Critical severity; fix tracked in the current remediation sprint (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1006 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-cccc86ae51",
+      "title": "An ingress security group rule allows traffic from /0.",
+      "reason": "Critical severity; fix tracked in the current remediation sprint (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1007 (example)",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "VO-43d1438e5a",
+      "title": "curl SOCKS5 heap buffer overflow",
+      "reason": "Critical severity; fix tracked in the current remediation sprint (example)",
+      "approved_by": "security-lead (example)",
+      "ticket": "SEC-1008 (example)",
+      "expires": "2027-06-30"
+    }
+  ]
+}

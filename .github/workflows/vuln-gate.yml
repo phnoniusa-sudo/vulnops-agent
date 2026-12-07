@@ -1,0 +1,41 @@
+# Example security guardrail for a service repository.
+#
+# Runs triage on scanner output and fails the pipeline when a KEV-listed or
+# critical finding appears that has no approved, unexpired risk acceptance in
+# the baseline file. Here it runs on the bundled samples; in a real repo the
+# scanner steps (Semgrep, CodeQL, Trivy, ZAP) would produce the inputs.
+#
+# Guardrail principles: no secrets needed (offline mock LLM), read-only
+# permissions, and it never pushes, merges or applies fixes. Fix-PR text is
+# uploaded as a draft artifact for a human to act on.
+name: vuln-gate (example)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      # In a real pipeline, run scanners here and write their JSON/SARIF to scans/.
+      - name: triage
+        run: vulnops triage --scans-dir samples/scans --assets samples/assets.toml --data data --out out
+      - name: gate on new KEV or critical findings
+        run: vulnops gate --triage out/triage.json --baseline samples/baseline.json
+      - name: upload report and draft fix-PR descriptions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulnops-triage
+          path: out/

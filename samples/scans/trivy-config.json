@@ -1,0 +1,86 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "samples/terraform",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "main.tf",
+      "Class": "config",
+      "Type": "terraform",
+      "Misconfigurations": [
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AVD-AWS-0107",
+          "AVDID": "AVD-AWS-0107",
+          "Title": "An ingress security group rule allows traffic from /0.",
+          "Description": "An ingress security group rule allows traffic from /0.",
+          "Message": "Security group rule allows ingress from public internet on port 22.",
+          "Resolution": "Set a more restrictive CIDR range, or reach the host through a bastion or SSM.",
+          "Severity": "CRITICAL",
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "AWS",
+            "Service": "security_group",
+            "Resource": "aws_security_group.web",
+            "StartLine": 19,
+            "EndLine": 25
+          }
+        },
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AVD-AWS-0086",
+          "AVDID": "AVD-AWS-0086",
+          "Title": "S3 Access block should block public ACL",
+          "Description": "S3 Access block should block public ACL",
+          "Message": "No public access block so not blocking public acls",
+          "Resolution": "Enable blocking any PUT calls with a public ACL specified.",
+          "Severity": "HIGH",
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "AWS",
+            "Service": "s3_bucket_public_access_block",
+            "Resource": "aws_s3_bucket_public_access_block.reports",
+            "StartLine": 9,
+            "EndLine": 15
+          }
+        },
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AVD-AWS-0088",
+          "AVDID": "AVD-AWS-0088",
+          "Title": "Unencrypted S3 bucket.",
+          "Description": "Unencrypted S3 bucket.",
+          "Message": "Bucket does not have encryption enabled",
+          "Resolution": "Configure bucket encryption with a KMS key.",
+          "Severity": "HIGH",
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "AWS",
+            "Service": "s3_bucket",
+            "Resource": "aws_s3_bucket.reports",
+            "StartLine": 3,
+            "EndLine": 9
+          }
+        },
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AVD-AWS-0028",
+          "AVDID": "AVD-AWS-0028",
+          "Title": "aws_instance should activate session tokens for Instance Metadata Service.",
+          "Description": "aws_instance should activate session tokens for Instance Metadata Service.",
+          "Message": "Instance does not require IMDS access to require a token",
+          "Resolution": "Set metadata_options.http_tokens to \"required\" (IMDSv2).",
+          "Severity": "HIGH",
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "AWS",
+            "Service": "instance",
+            "Resource": "aws_instance.web",
+            "StartLine": 33,
+            "EndLine": 39
+          }
+        }
+      ]
+    }
+  ]
+}

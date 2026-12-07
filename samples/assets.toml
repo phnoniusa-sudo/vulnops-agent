@@ -1,0 +1,31 @@
+# Asset inventory used for prioritization (illustrative).
+# criticality: 1 (low) .. 5 (business critical); exposure: internet | internal | dev
+
+[[asset]]
+name = "shop-api"
+criticality = 5
+exposure = "internet"
+owner = "payments-team"
+paths = ["samples/app/*"]
+images = ["registry.example.com/shop-api"]
+hosts = ["shop.example.com"]
+data_classes = ["customer PII", "order history"]
+
+[[asset]]
+name = "shop-infra"
+criticality = 4
+exposure = "internet"
+owner = "platform-team"
+paths = ["samples/terraform/*", "samples/terraform"]
+
+[[asset]]
+name = "legacy-reports"
+criticality = 3
+exposure = "internal"
+owner = "data-team"
+
+[[asset]]
+name = "build-runner"
+criticality = 2
+exposure = "dev"
+owner = "platform-team"

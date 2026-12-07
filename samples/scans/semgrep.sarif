@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "semanticVersion": "1.95.0",
+          "rules": [
+            {
+              "id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+              "name": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+              "shortDescription": {
+                "text": "Detected possible formatted SQL query. Use parameterized queries instead."
+              },
+              "fullDescription": {
+                "text": "Detected possible formatted SQL query. Use parameterized queries instead."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+                  "OWASP-A03:2021 - Injection"
+                ]
+              }
+            },
+            {
+              "id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+              "name": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+              "shortDescription": {
+                "text": "Found 'subprocess' function with 'shell=True'. This is dangerous because this call will spawn the command using a shell process."
+              },
+              "fullDescription": {
+                "text": "Found 'subprocess' function with 'shell=True'. This is dangerous because this call will spawn the command using a shell process."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                ]
+              }
+            },
+            {
+              "id": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+              "name": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+              "shortDescription": {
+                "text": "Detected a possible YAML deserialization vulnerability. yaml.load with yaml.Loader can create arbitrary Python objects."
+              },
+              "fullDescription": {
+                "text": "Detected a possible YAML deserialization vulnerability. yaml.load with yaml.Loader can create arbitrary Python objects."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-502: Deserialization of Untrusted Data"
+                ]
+              }
+            },
+            {
+              "id": "python.flask.security.audit.debug-enabled.debug-enabled",
+              "name": "python.flask.security.audit.debug-enabled.debug-enabled",
+              "shortDescription": {
+                "text": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled."
+              },
+              "fullDescription": {
+                "text": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-489: Active Debug Code"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+          "level": "error",
+          "message": {
+            "text": "Detected possible formatted SQL query. Use parameterized queries instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/app/app.py"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+          "level": "error",
+          "message": {
+            "text": "Found 'subprocess' function with 'shell=True'. This is dangerous because this call will spawn the command using a shell process."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/app/app.py"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+          "level": "error",
+          "message": {
+            "text": "Detected a possible YAML deserialization vulnerability. yaml.load with yaml.Loader can create arbitrary Python objects."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/app/app.py"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python.flask.security.audit.debug-enabled.debug-enabled",
+          "level": "warning",
+          "message": {
+            "text": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/app/app.py"
+                },
+                "region": {
+                  "startLine": 43
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
